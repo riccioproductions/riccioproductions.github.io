@@ -1,0 +1,20 @@
+{{/* Riquadri della home: prima il "weight" più alto. Solo la prima copertina si carica subito. */}}
+{{ $first := true }}
+{{ range where site.Pages.ByWeight.Reverse "Params.featured" "=" true }}
+  {{ with partial "get-gallery.html" . }}
+    {{ $medium := .cover.Filter (slice images.AutoOrient (images.Process "fit 1200x1200 webp")) }}
+    {{ $large := .cover.Filter (slice images.AutoOrient (images.Process "fit 1600x1600 webp")) }}
+    {{/* Su smartphone il riquadro è quadrato: una foto orizzontale lo riempie in altezza */}}
+    {{ $ratio := math.Max 1 (div (float $large.Width) $large.Height) }}
+    <section class="featured">
+      <a class="featured-card" href="{{ .page.RelPermalink }}" style="background-color: {{ .color }}">
+        <img src="{{ $medium.RelPermalink }}" srcset="{{ .thumbnail.RelPermalink }} {{ .thumbnail.Width }}w, {{ $medium.RelPermalink }} {{ $medium.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="(max-width: 639px) {{ math.Round (mul $ratio 100) }}vw, (max-width: 1280px) 100vw, 1232px" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="" decoding="async" {{ if $first }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} />
+        <div>
+          <h2>{{ .page.Title }}</h2>
+          <p>{{ partial "photo-count.html" . }}</p>
+        </div>
+      </a>
+    </section>
+    {{ $first = false }}
+  {{ end }}
+{{ end }}

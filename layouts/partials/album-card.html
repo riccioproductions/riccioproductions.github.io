@@ -1,0 +1,12 @@
+{{ $gallery := partial "get-gallery.html" . }}
+{{ with $gallery }}
+  <a class="card" href="{{ .page.RelPermalink }}" title="{{ .page.Title }}">
+    <figure style="background-color: {{ .color }}">
+      <img width="{{ .thumbnail.Width }}" height="{{ .thumbnail.Height }}" src="{{ .thumbnail.RelPermalink }}" loading="lazy" decoding="async" alt="{{ .page.Title }}" />
+    </figure>
+    <div>
+      <h2>{{ .page.Title }}</h2>
+      <p>{{ partial "photo-count.html" . }}</p>
+    </div>
+  </a>
+{{ end }}

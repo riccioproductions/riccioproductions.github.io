@@ -1,0 +1,30 @@
+{{/* Dati di un album: immagini, copertina, miniatura e conteggi. */}}
+{{ $gallery := "" }}
+{{ $all := .Resources.ByType "image" }}
+{{ $images := where $all "Params.hidden" "ne" true }}
+{{ if $images }}
+  {{/* Copertina: "cover: true", poi featured_image / *feature*, poi la prima foto */}}
+  {{ $cover := index $images 0 }}
+  {{ with $all.GetMatch (.Params.featured_image | default "*feature*") }}{{ $cover = . }}{{ end }}
+  {{ with where $all "Params.cover" "eq" true }}{{ $cover = index . 0 }}{{ end }}
+  {{ $thumbnail := $cover.Filter (slice images.AutoOrient (images.Process "fit 600x600 webp")) }}
+  {{ $imageCount := len $images }}
+  {{ $albumCount := 0 }}
+  {{ if not .IsPage }}
+    {{ $imageCount = 0 }}
+    {{ range where .RegularPagesRecursive "Params.private" "ne" true }}
+      {{ $albumCount = add $albumCount 1 }}
+      {{ $imageCount = add $imageCount (len (where (.Resources.ByType "image") "Params.hidden" "ne" true)) }}
+    {{ end }}
+  {{ end }}
+  {{ $gallery = dict
+    "page" $
+    "images" $images
+    "cover" $cover
+    "thumbnail" $thumbnail
+    "color" (index $thumbnail.Colors 0 | default "transparent")
+    "albumCount" $albumCount
+    "imageCount" $imageCount
+  }}
+{{ end }}
+{{ return $gallery }}

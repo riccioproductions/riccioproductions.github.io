@@ -1,0 +1,8 @@
+# Fine riga normalizzati: LF nel repository, indipendentemente dal sistema.
+* text=auto
+
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.webp binary
+*.ico  binary

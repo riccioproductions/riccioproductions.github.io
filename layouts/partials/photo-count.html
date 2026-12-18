@@ -1,0 +1,5 @@
+{{- if gt .albumCount 0 -}}
+  {{ T "albumCount" (dict "count" .albumCount) }}
+{{- else -}}
+  {{ T "photoCount" .imageCount }}
+{{- end -}}
