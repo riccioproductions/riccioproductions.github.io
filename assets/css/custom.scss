@@ -54,6 +54,23 @@ body > header {
     max-width: 100%;
     height: auto;
   }
+
+  > .logo--home {
+    flex: 0 1 320px;
+
+    img {
+      width: 320px;
+    }
+  }
+}
+
+.home-intro {
+  margin: 30px auto;
+  padding: 0 1.5rem;
+  color: var(--text-2);
+  font-size: 1.0625rem;
+  text-align: center;
+  text-wrap: balance;
 }
 
 hgroup {
@@ -106,10 +123,55 @@ body > footer section:last-of-type {
   }
 }
 
-/* ===== Invito al contatto ===== */
+/* ===== Chi sono: striscia di foto da scorrere ===== */
+.prose .photo-strip {
+  display: flex;
+  gap: 0.75rem;
+  margin: 2rem -1.5rem;
+  padding: 0 1.5rem 0.75rem;
+  overflow-x: auto;
+  scroll-padding: 1.5rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+
+  @media (min-width: 1200px) {
+    margin-inline: -160px;
+  }
+
+  a {
+    flex: none;
+    scroll-snap-align: start;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  img {
+    width: auto;
+    max-width: none;
+    height: 240px;
+    margin: 0 0 0.5rem;
+    border-radius: 0.75rem;
+
+    @media (min-width: 640px) {
+      height: 320px;
+    }
+  }
+
+  span {
+    color: var(--text-2);
+    font-size: 0.875rem;
+  }
+}
+
+/* ===== Footer: invito al contatto ===== */
 .cta {
   max-width: 768px;
-  margin: 4rem auto 3rem;
+  margin: 2rem auto 0;
+  padding: 0 1.5rem;
   text-align: center;
 
   p {
@@ -127,6 +189,9 @@ body > footer section:last-of-type {
   }
 
   .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     padding: 0.75rem 1.5rem;
     border: 1px solid var(--text-1);
     border-radius: 9999px;

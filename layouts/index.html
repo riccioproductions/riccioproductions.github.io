@@ -1,11 +1,9 @@
 {{ define "main" }}
   
-  {{/*Titolo della pagina */}}
-  {{ partial "title.html" . }}
+  {{/* Il titolo (h1) è il logo, in header.html */}}
+  {{ with .Description }}<p class="home-intro">{{ . }}</p>{{ end }}
 
   {{/*Logica per i riquadri "Featured" */}}
   {{ partial "featured.html" . }}
-
-  {{ partial "cta.html" . }}
 
 {{ end }}

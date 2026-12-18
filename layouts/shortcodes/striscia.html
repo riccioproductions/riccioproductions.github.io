@@ -1,0 +1,22 @@
+{{/* Striscia di foto da scorrere. Una foto per riga, es: natura/feature.jpg */}}
+<div class="photo-strip" role="group" aria-label="Alcuni miei lavori">
+  {{- range split (trim .Inner " \r\n") "\n" }}
+    {{- $path := trim . " \r\t" }}
+    {{- with $path }}
+      {{- $page := site.GetPage (printf "/%s" (path.Dir $path)) }}
+      {{- $image := "" }}
+      {{- with $page }}{{ $image = .Resources.Get (path.Base $path) }}{{ end }}
+      {{- if not $image }}{{ errorf "striscia: foto non trovata: %s" $path }}{{ else }}
+        {{- $small := $image.Filter (slice images.AutoOrient (images.Process "fit 600x600 webp")) }}
+        {{- $large := $image.Filter (slice images.AutoOrient (images.Process "fit 1200x1200 webp")) }}
+        {{- $alt := $page.Title }}
+        {{- with $image.Meta }}{{ with .Exif.ImageDescription }}{{ $alt = . }}{{ end }}{{ end }}
+        {{- $ratio := div (float $small.Width) $small.Height }}
+  <a href="{{ $page.RelPermalink }}">
+    <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="(max-width: 639px) {{ math.Round (mul $ratio 240) }}px, {{ math.Round (mul $ratio 320) }}px" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async" />
+    <span>{{ $page.Title }}</span>
+  </a>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</div>

@@ -17,9 +17,16 @@
         </a>
       {{ end }}
     </div>
-    <a class="logo" href="{{ site.Home.RelPermalink }}">
-      <img src="{{ "images/logo.png" | relURL }}?v=3" alt="Riccio Productions" width="240" height="81" fetchpriority="high">
-    </a>
+    {{/* In home il logo contiene la scritta e fa da titolo principale */}}
+    {{ if .IsHome }}
+      <h1 class="logo logo--home">
+        <img src="{{ "images/logo-home.svg" | relURL }}" alt="Riccio Productions - Fotografia e videomaking" width="320" height="156" fetchpriority="high">
+      </h1>
+    {{ else }}
+      <a class="logo" href="{{ site.Home.RelPermalink }}">
+        <img src="{{ "images/logo.png" | relURL }}?v=3" alt="Riccio Productions" width="240" height="81" fetchpriority="high">
+      </a>
+    {{ end }}
     <div></div>
   </div>
 </header>
